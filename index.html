@@ -1,46 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>WarDog React Test</title>
+
+    <meta name="description" content="WarDog Gif">
+    <meta name="keywords" content="JavaScript, Gif">
+    <meta name="author" content="William Melton">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WarDog</title>
+
+    <link rel="icon" href="WarDog.png" type="image/x-icon">
+    <link rel="stylesheet" href="WarDog.css">
+
+    <!-- Your existing JavaScript -->
+    <script src="WarDog.js" defer></script>
+
+    <!-- React -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
+
 <body>
 
-<div id="root"></div>
+    <div id="root"></div>
 
-<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
 
-<script type="text/babel">
-const { useState } = React;
+        const { useState } = React;
 
-function WarDog() {
-    const [dogsOut, setDogsOut] = useState(false);
+        function WarDog() {
 
-    function handleMove() {
-        setDogsOut(true);
-    }
+            const [dogsOut, setDogsOut] = useState(false);
 
-    return (
-        <div>
-            <h1>
-                {dogsOut
-                    ? "THE DOGS ARE LOOSE!"
-                    : "GOT THE DOGS OUT WHERE MY WARDOG AT"}
-            </h1>
+            function handleMove() {
 
-            <button onClick={handleMove}>
-                Got the dogs out
-            </button>
-        </div>
-    );
-}
+                setDogsOut(true);
 
-ReactDOM.createRoot(
-    document.getElementById("root")
-).render(<WarDog />);
-</script>
+                if (typeof myMove === "function") {
+                    myMove();
+                }
+            }
+
+            return (
+                <div className="game-shell">
+
+                    <h2>
+                        {
+                            dogsOut
+                                ? "THE DOGS ARE LOOSE!"
+                                : "GOT THE DOGS OUT WHERE MY WARDOG AT"
+                        }
+                    </h2>
+
+                    <button onClick={handleMove}>
+                        Got the dogs out
+                    </button>
+
+                    <div id="game-area">
+
+                        <div
+                            id="Travel"
+                            className="war-dog"
+                        ></div>
+
+                    </div>
+
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById("root")
+        );
+
+        root.render(<WarDog />);
+
+    </script>
 
 </body>
+
 </html>
