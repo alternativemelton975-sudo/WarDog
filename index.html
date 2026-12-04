@@ -1,61 +1,46 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="description" content="WarDog Gif">
-        <meta name="keywords" content="JavaScript, Gif">
-        <meta name="author" content="William Melton">
-        <title>WarDog</title>
-        <link rel="icon" href="WarDog.png" type="image/x-icon">
-        <link rel="stylesheet" href="WarDog.CSS">
-        <script src="WarDog.js" defer></script>
-    </head>
-    <body>
-        <div id="root"></div>
+<head>
+    <meta charset="UTF-8">
+    <title>WarDog React Test</title>
+</head>
+<body>
 
+<div id="root"></div>
 
-<!-- Load React and ReactDOM -->
 <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-<!-- Optional: Babel so you can write JSX directly in the browser -->
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
 <script type="text/babel">
 const { useState } = React;
 
 function WarDog() {
-  const [dogsOut, setDogsOut] = useState(false);
+    const [dogsOut, setDogsOut] = useState(false);
 
-  function handleMove() {
-    setDogsOut(true);
-
-    if (typeof myMove === "function") {
-      myMove();
+    function handleMove() {
+        setDogsOut(true);
     }
-  }
 
-  return (
-    <div className="game-shell">
-      <h2>
-        {dogsOut
-          ? "THE DOGS ARE LOOSE!"
-          : "GOT THE DOGS OUT WHERE MY WARDOG AT"}
-      </h2>
+    return (
+        <div>
+            <h1>
+                {dogsOut
+                    ? "THE DOGS ARE LOOSE!"
+                    : "GOT THE DOGS OUT WHERE MY WARDOG AT"}
+            </h1>
 
-      <button onClick={handleMove}>
-        Got the dogs out
-      </button>
-
-      <div id="game-area">
-        <div id="Travel" className="war-dog"></div>
-      </div>
-    </div>
-  );
+            <button onClick={handleMove}>
+                Got the dogs out
+            </button>
+        </div>
+    );
 }
 
 ReactDOM.createRoot(
-  document.getElementById("root")
+    document.getElementById("root")
 ).render(<WarDog />);
 </script>
-    </body>
+
+</body>
 </html>
