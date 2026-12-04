@@ -11,14 +11,8 @@
         <script src="WarDog.js" defer></script>
     </head>
     <body>
-        <div class="game-shell">
-            <h2>GOT THE DOGS OUT WHERE MY WARDOG AT</h2>
-            <button onclick="myMove()">Got the dogs out</button>
-            <div id="game-area">
-                <div id="Travel" class="war-dog"></div>
-            </div>
-        </div>
         <div id="root"></div>
+
 
 <!-- Load React and ReactDOM -->
 <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
@@ -27,12 +21,41 @@
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
 <script type="text/babel">
-  function App() {
-    return <h1>GOT THE DOGS OUT</h1>;
+const { useState } = React;
+
+function WarDog() {
+  const [dogsOut, setDogsOut] = useState(false);
+
+  function handleMove() {
+    setDogsOut(true);
+
+    if (typeof myMove === "function") {
+      myMove();
+    }
   }
 
-  const root = ReactDOM.createRoot(document.getElementById('root'));
-  root.render(<App />);
+  return (
+    <div className="game-shell">
+      <h2>
+        {dogsOut
+          ? "THE DOGS ARE LOOSE!"
+          : "GOT THE DOGS OUT WHERE MY WARDOG AT"}
+      </h2>
+
+      <button onClick={handleMove}>
+        Got the dogs out
+      </button>
+
+      <div id="game-area">
+        <div id="Travel" className="war-dog"></div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(
+  document.getElementById("root")
+).render(<WarDog />);
 </script>
     </body>
 </html>
